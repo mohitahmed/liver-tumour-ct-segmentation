@@ -83,8 +83,9 @@ def argmax_resampled(channels, shape):
         if best is None:
             best, label = r, torch.zeros(tuple(shape), dtype=torch.uint8, device=DEVICE)
         else:
-            label[r > best] = c
-            best = torch.maximum(best, r)
+            label.masked_fill_(r > best, c)
+            torch.maximum(best, r, out=best)
+        del r
     return label.cpu().numpy()
 
 

@@ -32,11 +32,13 @@ def predict(name, split):
     cases = load_split()[split]
     if split == "test" and name != CEILING:
         assert SELECTION.exists(), "choose everything on validation first (select)"
-        assert not any(pred_path(name, c).exists() for c in cases), "the test set is used once"
+        assert not Path(f"results/{name}_test.json").exists(), "the test set is scored once"
     if name != CEILING:
         model, ckpt = load_model(f"outputs/{name}/best.pt")
     meta = json.loads((CACHE / "meta.json").read_text())
     for c in tqdm(cases):
+        if pred_path(name, c).exists():  # finished before an interruption
+            continue
         shape = meta[c]["shape"]
         if name == CEILING:
             pred = resample_labels(np.load(CACHE / f"{c}_label.npy"), shape)
@@ -48,11 +50,15 @@ def predict(name, split):
 
 def remove_small(label, spacing, min_ml):
     """Relabel predicted tumour components smaller than `min_ml` as liver."""
-    lab, n = ndimage.label(label == 2, CONN)
-    size = np.bincount(lab.ravel(), minlength=n + 1) * np.prod(spacing) / 1000
-    small = size < min_ml
-    small[0] = False
-    return np.where(small[lab], 1, label).astype(np.uint8)
+    boxes = ndimage.find_objects((label == 2).astype(np.uint8))
+    out = label.copy()
+    if boxes:
+        region = out[boxes[0]]  # a view: only the tumour's bounding box needs labelling
+        lab, n = ndimage.label(region == 2, CONN)
+        small = np.bincount(lab.ravel(), minlength=n + 1) * np.prod(spacing) / 1000 < min_ml
+        small[0] = False
+        region[small[lab]] = 1
+    return out
 
 
 def score_case(case, pred, gt, spacing):
