@@ -15,6 +15,7 @@ from tqdm import tqdm
 RAW = Path("data/raw/Task03_Liver")
 CACHE = Path("data/cache")
 SPLIT = Path("splits/split_seed0.json")
+REPEATS = Path("splits/suspected_repeat_scans.json")  # see scripts/find_repeat_scans.py
 HU_RANGE = (-100, 400)
 SPACING = (2.5, 1.0, 1.0)  # working grid, mm, (z, y, x)
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -36,19 +37,23 @@ def load_case(case):
     return image, label.astype(np.uint8), spacing
 
 
-def make_split(has_tumour, seed, n_val=15, n_test=16):
-    """Patient-level split, stratified on whether the patient has any tumour."""
+def make_split(has_tumour, seed, n_val=15, n_test=16, train_only=()):
+    """Split of scans, stratified on whether the scan has any tumour.
+
+    `train_only` lists suspected repeat scans of one patient; they never reach val or test.
+    """
     rng = random.Random(seed)
     split = {"train": [], "val": [], "test": []}
-    n = len(has_tumour)
-    free = sorted(c for c, t in has_tumour.items() if not t)
-    bearing = sorted(c for c, t in has_tumour.items() if t)
+    free_fraction = sum(not t for t in has_tumour.values()) / len(has_tumour)
+    eligible = {c: t for c, t in has_tumour.items() if c not in set(train_only)}
+    free = sorted(c for c, t in eligible.items() if not t)
+    bearing = sorted(c for c, t in eligible.items() if t)
     rng.shuffle(free)
     rng.shuffle(bearing)
     for name, size in (("val", n_val), ("test", n_test)):
-        k = round(size * (n - len(bearing)) / n)
+        k = round(size * free_fraction)
         split[name] = [free.pop() for _ in range(k)] + [bearing.pop() for _ in range(size - k)]
-    split["train"] = free + bearing
+    split["train"] = free + bearing + list(train_only)
     return {k: sorted(v, key=lambda c: int(c.split("_")[1])) for k, v in split.items()}
 
 
@@ -170,7 +175,8 @@ def build_cache():
                          "tumour": np.flatnonzero((small_label == 2).any((1, 2))).tolist()})
         meta_path.write_text(json.dumps(meta))
     if not SPLIT.exists():
-        split = make_split({c: meta[c]["voxels"]["tumour"] > 0 for c in cases}, seed=0)
+        repeats = [c for group in json.loads(REPEATS.read_text()) for c in group]
+        split = make_split({c: meta[c]["voxels"]["tumour"] > 0 for c in cases}, seed=0, train_only=repeats)
         SPLIT.write_text(json.dumps(split, indent=1))
 
 

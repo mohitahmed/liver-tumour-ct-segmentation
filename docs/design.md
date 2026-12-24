@@ -17,7 +17,9 @@ The point is lesion-aware evaluation, not the architecture.
 ## Decisions
 
 - **Data:** MSD Task03_Liver, the 131 labelled LiTS training volumes.
-- **Split:** 100/15/16 patients, fixed seed, stratified on whether the patient has tumour. Committed.
+- **Split:** 100/15/16 scans, fixed seed, stratified on whether there is tumour. Committed.
+- **Repeat scans:** LiTS does not label them, but anatomy shows that several scans share a patient
+  (`scripts/find_repeat_scans.py`). All suspected repeats are kept in training.
 - **Grid:** HU clipped to [-100, 400]; resampled to 2.5 x 1.0 x 1.0 mm (z, y, x).
 - **Metrics grid:** predictions are resampled back and scored at the *original* resolution.
 - **Resampling ceiling:** ground truth sent through the same round trip is scored too. It bounds

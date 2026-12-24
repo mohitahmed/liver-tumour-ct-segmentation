@@ -10,8 +10,17 @@ def test_split_is_disjoint_complete_and_reproducible():
     assert [len(s[k]) for k in ("train", "val", "test")] == [100, 15, 16]
     assert set(s["train"]) | set(s["val"]) | set(s["test"]) == set(has)
     assert s == make_split(has, seed=0) != make_split(has, seed=1)
-    for k in ("val", "test"):  # tumour-free patients are spread across splits
-        assert any(not has[c] for c in s[k])
+    # 14 of 131 are tumour-free, so 15 and 16 scans should hold 2 each
+    assert [sum(not has[c] for c in s[k]) for k in ("val", "test")] == [2, 2]
+
+
+def test_suspected_repeat_scans_only_go_to_train():
+    has = {f"liver_{i}": i % 10 != 0 for i in range(131)}
+    repeats = [f"liver_{i}" for i in range(40)]
+    for seed in range(5):
+        s = make_split(has, seed, train_only=repeats)
+        assert set(repeats) <= set(s["train"])
+        assert [len(s[k]) for k in ("train", "val", "test")] == [100, 15, 16]
 
 
 def test_normalise_clips_hu():
