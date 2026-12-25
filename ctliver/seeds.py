@@ -10,20 +10,27 @@ python -m ctliver.seeds summary
 """
 import argparse
 import json
+import math
 from pathlib import Path
 
 import numpy as np
+import torch
+import torch.nn.functional as F
 from tqdm import tqdm
 
 from . import evaluate
-from .data import CACHE, argmax_resampled, load_split
-from .evaluate import MIN_ML, MODELS, lesion_f1, mean_tumour, pred_path, summarise
+from .data import CACHE, DEVICE, argmax_resampled, load_split
+from .evaluate import (MIN_ML, MODELS, fp_rate, lesion_f1, mean_tumour, paired_difference, pred_path, sensitivity,
+                       summarise)
 from .inference import keep_largest_component, load_model, predict_probabilities
 
 RESULTS = Path("results")
 RUNS = {m: (m, f"{m}_s1", f"{m}_s2") for m in MODELS}  # position in the tuple is the seed
 NEW_RUNS = [r for runs in RUNS.values() for r in runs[1:]]
-ENSEMBLES = {f"{m}_ensemble": runs for m, runs in RUNS.items()}
+ENSEMBLES = {f"{m}_ensemble": ((m,), False) for m in MODELS}  # name: (models averaged, rotations?)
+CANDIDATES = {**ENSEMBLES, "all_ensemble": (MODELS, False)}
+CANDIDATES |= {f"{n}_tta": (models, True) for n, (models, _) in CANDIDATES.items()}
+ANGLES = (-10, 10)  # degrees, added to the unrotated view
 SAME_FILTER_ML = 0.1
 
 
@@ -38,27 +45,54 @@ def write_new(name, content):
     path.write_text(json.dumps(content, indent=1))
 
 
-def average_probabilities(models, image):
-    """Mean class probabilities of several (model, slices) pairs on the working grid."""
+def rotate(volume, degrees):
+    """In-plane rotation of a (channel, z, y, x) tensor about the image centre, in float32."""
+    h, w = volume.shape[-2:]
+    cos, sin = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    theta = torch.tensor([[cos, -sin * h / w, 0], [sin * w / h, cos, 0]], device=DEVICE)[None]
+    grid = F.affine_grid(theta, (1, 1, h, w), align_corners=False)
+    out = torch.empty(volume.shape)
+    for z in range(volume.shape[1]):  # slice by slice to bound GPU memory
+        x = volume[:, z][None].to(DEVICE).float()
+        out[:, z] = F.grid_sample(x, grid, padding_mode="border", align_corners=False)[0].cpu()
+    return out
+
+
+def average_probabilities(models, image, angles=(0,)):
+    """Mean class probabilities over (model, slices) pairs and rotated views, on the working grid."""
     total = 0
-    for model, slices in models:
-        total = total + predict_probabilities(model, image, slices).float()
-    return total / len(models)
+    for angle in angles:
+        view = rotate(torch.from_numpy(np.array(image))[None], angle)[0].round().byte().numpy() if angle else image
+        probs = sum(predict_probabilities(model, view, slices).float() for model, slices in models)
+        total = total + (rotate(probs, -angle) if angle else probs)
+    return total / (len(models) * len(angles))
 
 
-def predict_ensemble(name, split):
-    models = []
-    for run in ENSEMBLES[name]:
-        model, ckpt = load_model(f"outputs/{run}/best.pt")
-        models.append((model, ckpt["slices"]))
+def predict_ensembles(names, split):
+    models = {}
+    for m in {m for n in names for m in CANDIDATES[n][0]}:
+        loaded = [load_model(f"outputs/{run}/best.pt") for run in RUNS[m]]
+        models[m] = [(model, ckpt["slices"]) for model, ckpt in loaded]
     meta = json.loads((CACHE / "meta.json").read_text())
     for c in tqdm(load_split()[split]):
-        if pred_path(name, c).exists():
-            continue
-        probs = average_probabilities(models, np.load(CACHE / f"{c}_image.npy"))
-        pred = keep_largest_component(argmax_resampled(probs, meta[c]["shape"]))
-        pred_path(name, c).parent.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(pred_path(name, c), pred=pred)
+        todo = [n for n in names if not pred_path(n, c).exists()]
+        image, plain, turned = np.load(CACHE / f"{c}_image.npy"), {}, {}
+        for m in {m for n in todo for m in CANDIDATES[n][0]}:
+            plain[m] = average_probabilities(models[m], image)
+            if any(CANDIDATES[n][1] and m in CANDIDATES[n][0] for n in todo):
+                extra = average_probabilities(models[m], image, ANGLES)
+                turned[m] = (plain[m] + len(ANGLES) * extra) / (1 + len(ANGLES))
+        for n in todo:
+            members, tta = CANDIDATES[n]
+            probs = sum((turned if tta else plain)[m] for m in members) / len(members)
+            pred = keep_largest_component(argmax_resampled(probs, meta[c]["shape"]))
+            pred_path(n, c).parent.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(pred_path(n, c), pred=pred)
+
+
+def test_names():
+    """New runs, both seed ensembles, and the combination chosen on validation."""
+    return list(dict.fromkeys([*NEW_RUNS, *ENSEMBLES, load("seeds_improved")["name"]]))
 
 
 def check_test_allowed(name):
@@ -68,14 +102,13 @@ def check_test_allowed(name):
 
 
 def predict(split):
-    names = [*NEW_RUNS, *ENSEMBLES]
+    names = test_names() if split == "test" else [*NEW_RUNS, *CANDIDATES]
     if split == "test":
         for n in names:
             check_test_allowed(n)
     for n in NEW_RUNS:
         evaluate.predict(n, split)
-    for n in ENSEMBLES:
-        predict_ensemble(n, split)
+    predict_ensembles([n for n in names if n in CANDIDATES], split)
 
 
 def measures(summary):
@@ -108,7 +141,7 @@ def score_all(split, filters):
 def select():
     """On validation only: the size filter with the best lesion F1, as for the seed 0 models."""
     assert not (RESULTS / "seeds_selection.json").exists(), "the size filters are already fixed"
-    names = [*NEW_RUNS, *ENSEMBLES]
+    names = [*NEW_RUNS, *CANDIDATES]
     rows, same = score_all("val", {n: MIN_ML for n in names})
     chosen = {}
     for n in names:
@@ -118,6 +151,8 @@ def select():
     for n in names:
         write_run(n, "val", chosen[n]["min_ml"], rows[n][chosen[n]["min_ml"]])
     write_new("seeds_same_filter_val", same)
+    dice = {n: chosen[n]["tumour_dice"] for n in CANDIDATES}
+    write_new("seeds_improved", dict(name=max(dice, key=dice.get), validation_tumour_dice=dice))
     write_new("seeds_selection", chosen)
     print(json.dumps(chosen, indent=1))
 
@@ -127,7 +162,7 @@ def write_run(name, split, min_ml, rows):
 
 
 def score():
-    names = [*NEW_RUNS, *ENSEMBLES]
+    names = test_names()
     for n in names:
         check_test_allowed(n)
     chosen = {n: load("seeds_selection")[n]["min_ml"] for n in names}
@@ -166,6 +201,14 @@ def summary():
             same_filter=dict(min_ml=same["min_ml"], comparison=compare(same["runs"]),
                              ensembles={n: same["runs"][n] for n in ENSEMBLES}),
             ensembles={n: per_run[n] for n in ENSEMBLES})
+    name = load("seeds_improved")["name"]
+    out["improved"] = dict(name=name, headline="unet25d")
+    for split in ("val", "test"):
+        base, new = (load(f"{n}_{split}") for n in ("unet25d", name))
+        out["improved"][split] = dict(
+            headline=measures(base["summary"]), improved=measures(new["summary"]),
+            difference={k: paired_difference(base["patients"], new["patients"], f) for k, f in
+                        dict(tumour_dice=mean_tumour, sensitivity=sensitivity, fp_per_scan=fp_rate).items()})
     (RESULTS / "seeds_summary.json").write_text(json.dumps(out, indent=1))  # derived, so it may be rebuilt
 
 
