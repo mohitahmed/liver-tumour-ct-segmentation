@@ -43,3 +43,47 @@ The point is lesion-aware evaluation, not the architecture.
 4. `inference.py`, `evaluate.py`
 5. Train both models, choose on validation, run the test set once
 6. `figures.py`, README, clean-up reminder
+
+## Extra seeds
+
+**Planned on 25 December 2026, after the seed 0 test results were known and published in the README.** This
+section was committed before any of the extra training runs started.
+
+Each model was trained once, so the difference between 2D and 2.5D could be luck of the random seed. Both
+models are therefore trained again with seeds 1 and 2, giving three runs of each.
+
+**Questions**
+
+1. How much do the results move when only the random seed changes?
+2. Is the gap between 2D and 2.5D larger than that movement?
+
+"The models cannot be told apart" is an acceptable answer.
+
+**Rules**
+
+- Nothing is chosen or tuned using test results.
+- The headline result stays the 2.5D seed 0 model, chosen on validation, even if another run scores higher.
+- Every run is reported, including bad ones. The best seed is never presented as the result.
+- Only the seed changes: same split (`split_seed0.json`), data, steps, learning rate and loss. The seed sets
+  the initial weights, the patches drawn and the augmentation.
+- Existing files in `results/` are not changed.
+- For each new run the minimum lesion size is chosen on validation by lesion F1, from the same list of sizes,
+  and committed (`results/seeds_selection.json`) before the test scans are predicted. Each run is scored on test once.
+
+**Measures**, for every run on validation and test:
+
+- mean tumour Dice
+- lesions detected, in total and by size (under 1 ml, 1 to 10 ml, over 10 ml)
+- false-positive lesions per scan
+- median and mean tumour burden error
+
+**Comparison:** 2.5D minus 2D for each measure and each seed, and whether the three differences point the same way.
+With three runs, all values are shown; no confidence interval or p-value is computed across seeds.
+
+**Extra check, same size filter:** the seed 0 models used different size filters (0.1 ml and 0.2 ml). All runs are
+scored again with 0.1 ml. This is not the main result.
+
+**Secondary analysis, seed ensemble:** the tumour and liver probabilities of the three seeds of one model are averaged
+before taking the most likely class. This needs no new training and has no setting to tune except the size filter,
+chosen on validation as above. It asks whether averaging away seed noise helps. It is reported whatever it shows,
+separately from the single runs, and does not replace the headline.
