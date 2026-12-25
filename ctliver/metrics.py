@@ -17,6 +17,36 @@ def volume_ml(mask, spacing):
     return float(np.count_nonzero(mask) * np.prod(spacing) / 1000)
 
 
+def surface_faces(mask, spacing):
+    """Centres (mm) and areas (mm2) of the voxel faces between inside and outside the mask."""
+    padded = np.pad(mask, 1)
+    centres, areas = [], []
+    for axis in range(3):
+        faces = np.argwhere(np.diff(padded, axis=axis)) - 1.0  # face k lies between voxels k and k + 1
+        faces[:, axis] += 0.5
+        centres.append(faces * spacing)
+        areas.append(np.full(len(faces), np.prod(spacing) / spacing[axis]))
+    return np.concatenate(centres), np.concatenate(areas)
+
+
+def surface_dice(pred, gt, spacing, tolerance):
+    """Normalised surface Dice: share of both surfaces within `tolerance` mm of the other one.
+
+    Undefined (NaN) when both masks are empty, and 0 when only one is.
+    """
+    occupied = pred | gt
+    if not occupied.any():
+        return float("nan")
+    if not (pred.any() and gt.any()):
+        return 0.0
+    box = ndimage.find_objects(occupied.astype(np.uint8))[0]
+    (a, area_a), (b, area_b) = (surface_faces(m[box], spacing) for m in (pred, gt))
+    limit = tolerance + 1e-6
+    near_a = np.isfinite(cKDTree(b).query(a, distance_upper_bound=limit, workers=-1)[0])
+    near_b = np.isfinite(cKDTree(a).query(b, distance_upper_bound=limit, workers=-1)[0])
+    return float((area_a[near_a].sum() + area_b[near_b].sum()) / (area_a.sum() + area_b.sum()))
+
+
 def lesion_table(pred, gt, spacing):
     """Score every true lesion and list false-positive lesion volumes (ml).
 
