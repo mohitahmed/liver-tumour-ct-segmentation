@@ -1,0 +1,11 @@
+{
+ "name": "unet25d_ensemble_tta",
+ "validation_tumour_dice": {
+  "unet2d_ensemble": 0.5697095875075738,
+  "unet25d_ensemble": 0.6112252141353945,
+  "all_ensemble": 0.5920421928182072,
+  "unet2d_ensemble_tta": 0.56966885852655,
+  "unet25d_ensemble_tta": 0.6146634620351004,
+  "all_ensemble_tta": 0.5899967838035501
+ }
+}

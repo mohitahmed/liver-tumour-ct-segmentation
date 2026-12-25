@@ -1,0 +1,1252 @@
+{
+ "name": "unet2d_s2",
+ "split": "val",
+ "min_ml": 0.05,
+ "summary": {
+  "patients": 15,
+  "liver_dice": {
+   "mean": 0.9596588862319833,
+   "sd": 0.028674040089693254,
+   "median": 0.9655212619295317,
+   "n": 15,
+   "ci": [
+    0.9431091657586423,
+    0.9707198586480177
+   ]
+  },
+  "tumour_dice": {
+   "mean": 0.528749951271183,
+   "sd": 0.3304383290524566,
+   "median": 0.6776543631233207,
+   "n": 14,
+   "ci": [
+    0.3563743510971246,
+    0.687187844226321
+   ]
+  },
+  "lesions": 134,
+  "sensitivity": {
+   "mean": 0.664179104477612,
+   "ci": [
+    0.45,
+    0.8763820487564637
+   ]
+  },
+  "sensitivity_any_overlap": 0.6791044776119403,
+  "fp_per_patient": {
+   "mean": 3.466666666666667,
+   "ci": [
+    1.731666666666667,
+    5.733333333333333
+   ]
+  },
+  "lesion_f1": 0.6472727272727272,
+  "bins": {
+   "<1 ml": {
+    "n": 83,
+    "detected": 39,
+    "sensitivity": 0.46987951807228917,
+    "mean_dice": 0.24383001858372683,
+    "mean_dice_if_detected": 0.5162515499622076
+   },
+   "1-10 ml": {
+    "n": 37,
+    "detected": 36,
+    "sensitivity": 0.972972972972973,
+    "mean_dice": 0.6194114093400817,
+    "mean_dice_if_detected": 0.6366172818217506
+   },
+   ">10 ml": {
+    "n": 14,
+    "detected": 14,
+    "sensitivity": 1.0,
+    "mean_dice": 0.7737942737982122,
+    "mean_dice_if_detected": 0.7737942737982122
+   }
+  },
+  "burden": {
+   "mae_ml": 25.871172029186997,
+   "median_ae_ml": 4.8510352419159535,
+   "bias_ml": -0.945151354448384,
+   "limits_ml": [
+    -108.66890586742743,
+    106.77860315853066
+   ],
+   "mean_true_ml": 61.11702995229139
+  },
+  "tumour_free": {
+   "patients": 1,
+   "with_false_alarm": 1,
+   "false_volume_ml": [
+    82.116
+   ]
+  }
+ },
+ "patients": [
+  {
+   "case": "liver_3",
+   "liver_dice": 0.9732068858854969,
+   "tumour_dice": 0.8223147377185679,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 1.342726993560791,
+     "voxels": 2793,
+     "dice": 0.8223147377185679,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [],
+   "true_ml": 1.342726993560791,
+   "pred_ml": 1.5441600799560546
+  },
+  {
+   "case": "liver_24",
+   "liver_dice": 0.960827019917556,
+   "tumour_dice": 0.21212121212121213,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.9572804145812989,
+     "voxels": 1422,
+     "dice": 0.432194046306505,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.45979080390930177,
+    0.07270484161376953,
+    0.7344535388946534
+   ],
+   "true_ml": 0.9572804145812989,
+   "pred_ml": 1.5308408317565918
+  },
+  {
+   "case": "liver_33",
+   "liver_dice": 0.9629156612192243,
+   "tumour_dice": 0.7381638949463757,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 357.147,
+     "voxels": 357147,
+     "dice": 0.7507407368812286,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.782,
+     "voxels": 1782,
+     "dice": 0.37168949771689497,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.711,
+     "voxels": 711,
+     "dice": 0.2,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 12.118,
+     "voxels": 12118,
+     "dice": 0.7067013870436307,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 6.333,
+     "voxels": 6333,
+     "dice": 0.5918435381709078,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 24.897000000000002,
+     "voxels": 24897,
+     "dice": 0.7790207758244951,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 10.68,
+     "voxels": 10680,
+     "dice": 0.7638506876227897,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.445,
+     "voxels": 445,
+     "dice": 0.32075471698113206,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.118,
+     "voxels": 1118,
+     "dice": 0.47522063815342835,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 14.095,
+     "voxels": 14095,
+     "dice": 0.6147194654613344,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.359,
+     "voxels": 1359,
+     "dice": 0.1216309606081548,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.722,
+     "voxels": 722,
+     "dice": 0.14627994955863807,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.911,
+     "voxels": 1911,
+     "dice": 0.4028416213957376,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.798,
+     "voxels": 798,
+     "dice": 0.23646408839779007,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.605,
+     "voxels": 605,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    }
+   ],
+   "fp_ml": [
+    0.08700000000000001
+   ],
+   "true_ml": 434.721,
+   "pred_ml": 259.553
+  },
+  {
+   "case": "liver_34",
+   "liver_dice": 0.8646829174337073,
+   "tumour_dice": NaN,
+   "has_tumour": false,
+   "lesions": [],
+   "fp_ml": [
+    0.074,
+    0.455,
+    0.12,
+    0.127,
+    1.746,
+    0.251,
+    0.274,
+    1.663,
+    0.8320000000000001,
+    2.228,
+    73.524,
+    0.115,
+    0.093,
+    0.136,
+    0.108,
+    0.37
+   ],
+   "true_ml": 0.0,
+   "pred_ml": 82.116
+  },
+  {
+   "case": "liver_60",
+   "liver_dice": 0.9539916590556466,
+   "tumour_dice": 0.7863744388698178,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 14.508436892949367,
+     "voxels": 11368,
+     "dice": 0.7900880823516927,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.061260113552214085,
+    0.0523263469925162
+   ],
+   "true_ml": 14.50843689294937,
+   "pred_ml": 9.657401651033416
+  },
+  {
+   "case": "liver_64",
+   "liver_dice": 0.9775404937021179,
+   "tumour_dice": 0.9478281371656669,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 216.43878917011793,
+     "voxels": 179093,
+     "dice": 0.9490562308528511,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.07976280527562653,
+    0.0737201685123215,
+    0.1945729037784223,
+    0.22236903288962548
+   ],
+   "true_ml": 216.43878917011793,
+   "pred_ml": 224.37881387710073
+  },
+  {
+   "case": "liver_73",
+   "liver_dice": 0.9392754605426723,
+   "tumour_dice": 0.13836477987421383,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 2.142395751953125,
+     "voxels": 592,
+     "dice": 0.13836477987421383,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [],
+   "true_ml": 2.142395751953125,
+   "pred_ml": 0.15923211669921875
+  },
+  {
+   "case": "liver_75",
+   "liver_dice": 0.9655212619295317,
+   "tumour_dice": 0.795472287275566,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.3675390625,
+     "voxels": 128,
+     "dice": 0.41975308641975306,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.7293353271484375,
+     "voxels": 254,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 6.012709350585938,
+     "voxels": 2094,
+     "dice": 0.8741179148645573,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.6518075561523438,
+     "voxels": 227,
+     "dice": 0.5333333333333333,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [],
+   "true_ml": 7.761391296386718,
+   "pred_ml": 6.951656799316407
+  },
+  {
+   "case": "liver_86",
+   "liver_dice": 0.9761290950698701,
+   "tumour_dice": 0.1649734647460197,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.06280518566403799,
+     "voxels": 192,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 1.9165394937791593,
+     "voxels": 5859,
+     "dice": 0.16992034983601437,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [],
+   "true_ml": 1.9793446794431975,
+   "pred_ml": 0.17794802604810767
+  },
+  {
+   "case": "liver_93",
+   "liver_dice": 0.9619136486671879,
+   "tumour_dice": 0.7992535302576361,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.0617047562083641,
+     "voxels": 176,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.48382138390649126,
+     "voxels": 1380,
+     "dice": 0.5998248686514887,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.09991963363286233,
+     "voxels": 285,
+     "dice": 0.32494279176201374,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 6.464975593649057,
+     "voxels": 18440,
+     "dice": 0.2902705043902823,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 7.261177305860391,
+     "voxels": 20711,
+     "dice": 0.8653932536202434,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.6258124422268745,
+     "voxels": 1785,
+     "dice": 0.8491390388075045,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.9212617273967914,
+     "voxels": 5480,
+     "dice": 0.6223599632690542,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.5836385442794354,
+     "voxels": 4517,
+     "dice": 0.8362396492937165,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.289489166672518,
+     "voxels": 3678,
+     "dice": 0.8328005901155643,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.8746325650347888,
+     "voxels": 5347,
+     "dice": 0.7732623770359619,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 2.1943753926599485,
+     "voxels": 6259,
+     "dice": 0.6677922682813228,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.5655100668414278,
+     "voxels": 1613,
+     "dice": 0.6649417852522639,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 4.180847828322397,
+     "voxels": 11925,
+     "dice": 0.7705535055350553,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 10.842507332385615,
+     "voxels": 30926,
+     "dice": 0.8606029290662188,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.3127309235105726,
+     "voxels": 892,
+     "dice": 0.5175675675675676,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.5201808120424247,
+     "voxels": 4336,
+     "dice": 0.728225806451613,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.12130594118235215,
+     "voxels": 346,
+     "dice": 0.38337950138504157,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 34.82497238030122,
+     "voxels": 99331,
+     "dice": 0.8816067949598442,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 26.9982850075994,
+     "voxels": 77007,
+     "dice": 0.8156955724236366,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.24366366798189232,
+     "voxels": 695,
+     "dice": 0.3689113654511578,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 12.716088111803215,
+     "voxels": 36270,
+     "dice": 0.8248044633085075,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.27346426046888633,
+     "voxels": 780,
+     "dice": 0.4030091348737238,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 2.2529247920167483,
+     "voxels": 6426,
+     "dice": 0.6912888079052492,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.3895112735652984,
+     "voxels": 1111,
+     "dice": 0.6884250474383302,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.08589582540368866,
+     "voxels": 245,
+     "dice": 0.5166130760986066,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.7548314779352722,
+     "voxels": 2153,
+     "dice": 0.6390086206896551,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.09921844322140363,
+     "voxels": 283,
+     "dice": 0.3690205011389522,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.21596664672927435,
+     "voxels": 616,
+     "dice": 0.7533875338753387,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.9182088438051453,
+     "voxels": 2619,
+     "dice": 0.7817275747508305,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.8610618252712626,
+     "voxels": 2456,
+     "dice": 0.7975971967295178,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.1335767733828791,
+    0.13848510626308988,
+    0.10027022883859166,
+    0.1623255802526851,
+    0.09325832472400483,
+    0.08729820622660603,
+    0.0743261836146204
+   ],
+   "true_ml": 122.03798397191503,
+   "pred_ml": 140.7899191455546
+  },
+  {
+   "case": "liver_96",
+   "liver_dice": 0.9738250483952954,
+   "tumour_dice": 0.5384586166293159,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.13716002934494223,
+     "voxels": 352,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.9640167971573497,
+     "voxels": 2474,
+     "dice": 0.3606770833333333,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.0668868191660563,
+     "voxels": 2738,
+     "dice": 0.13424190800681432,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.4882429453670813,
+     "voxels": 1253,
+     "dice": 0.5492402926280248,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.03662796238188798,
+     "voxels": 94,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 1.3189963049222426,
+     "voxels": 3385,
+     "dice": 0.7648532569792412,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.5938405815957157,
+     "voxels": 1524,
+     "dice": 0.5191283292978208,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.8436121123062498,
+     "voxels": 2165,
+     "dice": 0.6865401987353207,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.08533535916631349,
+     "voxels": 219,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.54006761554571,
+     "voxels": 1386,
+     "dice": 0.47686445291235713,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.2591233508931437,
+     "voxels": 665,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.3565381444619947,
+     "voxels": 915,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 1.8037323177208453,
+     "voxels": 4629,
+     "dice": 0.7488479262672811,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.33354825317974585,
+     "voxels": 856,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.20807799906306576,
+     "voxels": 534,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.1733983325525548,
+     "voxels": 445,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 5.501208222420154,
+     "voxels": 14118,
+     "dice": 0.7295056610777703,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.1628775348471189,
+     "voxels": 418,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.2006744747518331,
+     "voxels": 515,
+     "dice": 0.5247524752475248,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.39004883344967944,
+     "voxels": 1001,
+     "dice": 0.7372229760289462,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.23496448208806864,
+     "voxels": 603,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.038186599078989594,
+     "voxels": 98,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.05689023944420899,
+     "voxels": 146,
+     "dice": 0.21908127208480566,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.09001126925761833,
+    0.28484085639532036,
+    0.3771900806985911,
+    3.0459657653108336
+   ],
+   "true_ml": 15.794055310904952,
+   "pred_ml": 14.981615932540734
+  },
+  {
+   "case": "liver_110",
+   "liver_dice": 0.9792763346700071,
+   "tumour_dice": 0.7430652452977619,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.0588902455577089,
+     "voxels": 142,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 5.084052959802489,
+     "voxels": 12259,
+     "dice": 0.7828519941195997,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 6.871081608451557,
+     "voxels": 16568,
+     "dice": 0.809930128473452,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.08875008837570214,
+     "voxels": 214,
+     "dice": 0.562358276643991,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.06759936637962359,
+     "voxels": 163,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 1.36982028927544,
+     "voxels": 3303,
+     "dice": 0.8089814513504718,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 14.08430724919262,
+     "voxels": 33961,
+     "dice": 0.81854198358436,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.8695579364376882,
+     "voxels": 4508,
+     "dice": 0.8834130943895734,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.4964198868491377,
+     "voxels": 1197,
+     "dice": 0.6277777777777778,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 4.99405871130937,
+     "voxels": 12042,
+     "dice": 0.7551396568835956,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 1.2798260407823217,
+     "voxels": 3086,
+     "dice": 0.758527066010521,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.034007043209381194,
+     "voxels": 82,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 12.710339759525791,
+     "voxels": 30648,
+     "dice": 0.5982876037401187,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.08211456774948142,
+     "voxels": 198,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 2.284277975576483,
+     "voxels": 5508,
+     "dice": 0.6203703703703703,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.09994752943244961,
+     "voxels": 241,
+     "dice": 0.6431718061674009,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.11860993119369538,
+     "voxels": 286,
+     "dice": 0.49506903353057197,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.17998849698623706,
+    0.11404801076316864,
+    0.1750118565165715
+   ],
+   "true_ml": 51.593661189100935,
+   "pred_ml": 37.572806105896554
+  },
+  {
+   "case": "liver_113",
+   "liver_dice": 0.9738111956506875,
+   "tumour_dice": 0.6171448313002658,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.0019518753196552778,
+     "voxels": 4,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.00048796882991381944,
+     "voxels": 1,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.00048796882991381944,
+     "voxels": 1,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0019518753196552778,
+     "voxels": 4,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.010247345428190209,
+     "voxels": 21,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.004879688299138194,
+     "voxels": 10,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0019518753196552778,
+     "voxels": 4,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 3.8876476679233996,
+     "voxels": 7967,
+     "dice": 0.8475065946489134,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 7.91339051471241,
+     "voxels": 16217,
+     "dice": 0.7797635247512776,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.023422503835863334,
+     "voxels": 48,
+     "dice": 0.04516129032258064,
+     "overlap": true,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.002439844149569097,
+     "voxels": 5,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.012199220747845485,
+     "voxels": 25,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0009759376598276389,
+     "voxels": 2,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.00048796882991381944,
+     "voxels": 1,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.00048796882991381944,
+     "voxels": 1,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.019030784366638957,
+     "voxels": 39,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0014639064897414584,
+     "voxels": 3,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0009759376598276389,
+     "voxels": 2,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.00048796882991381944,
+     "voxels": 1,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.028790160964915348,
+     "voxels": 59,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0029278129794829168,
+     "voxels": 6,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 9.286046833259984,
+     "voxels": 19030,
+     "dice": 0.21928209848136218,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 14.959172449838048,
+     "voxels": 30656,
+     "dice": 0.6794031200542618,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.3366984926405354,
+     "voxels": 690,
+     "dice": 0.5483870967741935,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 2.778006548699374,
+     "voxels": 5693,
+     "dice": 0.6633266533066132,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.1961634696253554,
+     "voxels": 402,
+     "dice": 0.058919803600654665,
+     "overlap": true,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.905182179490135,
+     "voxels": 1855,
+     "dice": 0.6751687921980495,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.4186772560660571,
+     "voxels": 858,
+     "dice": 0.41444539982803097,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.32449927189268996,
+     "voxels": 665,
+     "dice": 0.3964308476736775,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.10930501790069555,
+    1.4844011805978388,
+    0.4542989806497659,
+    0.16102971387156043,
+    0.06587579203836562,
+    0.3069323940157924
+   ],
+   "true_ml": 41.12113329683756,
+   "pred_ml": 54.9252835262696
+  },
+  {
+   "case": "liver_120",
+   "liver_dice": 0.9527361822946115,
+   "tumour_dice": 0.09896414159414126,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 0.33972272300720213,
+     "voxels": 409,
+     "dice": 0.751219512195122,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 2.0823590869903565,
+     "voxels": 2507,
+     "dice": 0.7779572787650332,
+     "overlap": true,
+     "detected": true
+    },
+    {
+     "volume_ml": 0.13871319007873537,
+     "voxels": 167,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.002491853713989258,
+     "voxels": 3,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.10299662017822266,
+     "voxels": 124,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 1.6786787853240968,
+     "voxels": 2021,
+     "dice": 0.7875927174645988,
+     "overlap": true,
+     "detected": true
+    }
+   ],
+   "fp_ml": [
+    0.6229634284973145,
+    62.05961674690246,
+    0.1470193691253662
+   ],
+   "true_ml": 4.344962259292602,
+   "pred_ml": 67.90301370620728
+  },
+  {
+   "case": "liver_121",
+   "liver_dice": 0.9792304290461362,
+   "tumour_dice": 0.0,
+   "has_tumour": true,
+   "lesions": [
+    {
+     "volume_ml": 1.899493766784668,
+     "voxels": 2004,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.0644538803100586,
+     "voxels": 68,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    },
+    {
+     "volume_ml": 0.04834041023254394,
+     "voxels": 51,
+     "dice": 0.0,
+     "overlap": false,
+     "detected": false
+    }
+   ],
+   "fp_ml": [
+    0.11658569526672363,
+    0.11563784408569336,
+    0.10426362991333007
+   ],
+   "true_ml": 2.0122880573272703,
+   "pred_ml": 0.33648716926574707
+  }
+ ]
+}
