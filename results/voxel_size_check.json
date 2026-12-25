@@ -1,0 +1,120 @@
+{
+ "scans": [
+  "liver_28",
+  "liver_29",
+  "liver_30",
+  "liver_31",
+  "liver_32",
+  "liver_33",
+  "liver_34",
+  "liver_35",
+  "liver_36",
+  "liver_37",
+  "liver_38",
+  "liver_39",
+  "liver_40",
+  "liver_41",
+  "liver_42",
+  "liver_43",
+  "liver_44",
+  "liver_45",
+  "liver_46",
+  "liver_47"
+ ],
+ "split": {
+  "train": [
+   "liver_28",
+   "liver_29",
+   "liver_30",
+   "liver_31",
+   "liver_32",
+   "liver_36",
+   "liver_38",
+   "liver_39",
+   "liver_41",
+   "liver_42",
+   "liver_43",
+   "liver_44",
+   "liver_45",
+   "liver_46",
+   "liver_47"
+  ],
+  "val": [
+   "liver_33",
+   "liver_34"
+  ],
+  "test": [
+   "liver_35",
+   "liver_37",
+   "liver_40"
+  ]
+ },
+ "liver_height_mm": {
+  "placeholder": {
+   "liver_28": 97.5,
+   "liver_29": 112.5,
+   "liver_30": 122.5,
+   "liver_31": 65.0,
+   "liver_32": 120.0,
+   "liver_33": 95.0,
+   "liver_34": 97.5,
+   "liver_35": 117.5,
+   "liver_36": 90.0,
+   "liver_37": 100.0,
+   "liver_38": 97.5,
+   "liver_39": 237.5,
+   "liver_40": 92.5,
+   "liver_41": 102.5,
+   "liver_42": 115.0,
+   "liver_43": 112.5,
+   "liver_44": 115.0,
+   "liver_45": 60.0,
+   "liver_46": 42.5,
+   "liver_47": 85.0
+  },
+  "others": {
+   "n": 111,
+   "min": 132.5,
+   "median": 167.5
+  }
+ },
+ "shorter_than_every_other_scan": 19,
+ "test_placeholder": {
+  "scans": 3,
+  "lesions": 28,
+  "tumour_dice": 0.4923781687630762,
+  "bins": {
+   "<1 ml": {
+    "n": 11,
+    "detected": 1
+   },
+   "1-10 ml": {
+    "n": 12,
+    "detected": 9
+   },
+   ">10 ml": {
+    "n": 5,
+    "detected": 4
+   }
+  }
+ },
+ "test_others": {
+  "scans": 13,
+  "lesions": 64,
+  "tumour_dice": 0.6493732994076948,
+  "bins": {
+   "<1 ml": {
+    "n": 31,
+    "detected": 15
+   },
+   "1-10 ml": {
+    "n": 18,
+    "detected": 18
+   },
+   ">10 ml": {
+    "n": 15,
+    "detected": 15
+   }
+  }
+ }
+}
