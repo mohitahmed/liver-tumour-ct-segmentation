@@ -33,6 +33,8 @@ model did as well on test. Brackets are 95% bootstrap intervals over scans.
 | Liver Dice, mean ± SD | **0.965 ± 0.010** | 0.964 ± 0.009 | 0.992 |
 | Tumour Dice, mean ± SD | **0.616 ± 0.299** [0.46, 0.75] | 0.621 ± 0.285 [0.47, 0.76] | 0.924 |
 | Tumour Dice, median | **0.705** | 0.716 | 0.945 |
+| Liver surface Dice, mean ± SD | **0.891 ± 0.057** | 0.887 ± 0.056 | 1.000 |
+| Tumour surface Dice, mean ± SD | **0.639 ± 0.318** [0.48, 0.79] | 0.639 ± 0.278 [0.50, 0.77] | 0.997 |
 | Lesions detected | **62 of 92 (67% [59, 81])** | 68 of 92 (74% [66, 89]) | 90 of 92 |
 | - under 1 ml | **16 of 42** | 21 of 42 | 40 of 42 |
 | - 1 to 10 ml | **27 of 30** | 27 of 30 | 30 of 30 |
@@ -41,6 +43,10 @@ model did as well on test. Brackets are 95% bootstrap intervals over scans.
 | Burden error, mean / median | **17.9 / 3.5 ml** | 15.0 / 1.8 ml | 0.6 / 0.3 ml |
 
 \* Ground truth resampled to the working grid and back: the best score this preprocessing allows.
+
+Dice measures overlap. Surface Dice is the share of the predicted and true edges that lie within 2.5 mm of each other. That
+tolerance is the largest step of the working grid, and was [fixed before scoring](docs/design.md#surface-dice).
+The liver scores 0.965 on overlap but 0.89 on edges: about a tenth of its edge is more than 2.5 mm off, which Dice alone hides.
 
 ![Dice against lesion volume](figures/dice_vs_lesion_volume.png)
 
@@ -72,7 +78,7 @@ Training settings and exact definitions are in [docs/details.md](docs/details.md
 - **One set of annotations.** Disagreement between readers cannot be separated from model error.
 - **Limited depth context.** The model sees at most five slices.
 - **Three training runs per model, one data split.** This gives only a rough idea of the spread between runs.
-- **The test set was used more than once.** The extra runs and the combined model came after the first test
+- **The test set was used more than once.** The extra runs, the combined model and surface Dice came after the first test
   results were known. Their settings were fixed beforehand, but they are not an independent confirmation.
 - **Contrast phase and tumour type are not in the files used,** so their effect cannot be examined.
 

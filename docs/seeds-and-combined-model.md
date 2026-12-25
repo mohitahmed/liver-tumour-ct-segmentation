@@ -41,6 +41,7 @@ also applied to the scan rotated by 10 degrees both ways. It was then scored on 
 | Test set | Headline (2.5D, seed 0) | Three single 2.5D runs | Combined |
 |---|---|---|---|
 | Tumour Dice, mean | 0.616 | 0.616 / 0.621 / 0.638 | **0.651** |
+| Tumour surface Dice, mean | 0.639 | not scored for seeds 1 and 2 | 0.685 |
 | Lesions detected, of 92 | 62 | 62 / 68 / 67 | 68 |
 | False-positive lesions per scan | 1.3 | 1.3 / 2.1 / 2.6 | 1.2 |
 | Burden error, mean (ml) | 17.9 | 17.9 / 14.2 / 12.6 | 12.2 |
