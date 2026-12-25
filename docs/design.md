@@ -94,3 +94,21 @@ averaging over in-plane rotations of -10, 0 and +10 degrees (inside the range us
 tumour Dice is scored on the test set, once, and reported next to the headline whether or not it is better. The two
 seed ensembles above are scored on test regardless. The test set had been seen before this was planned, and validation has only
 15 scans, so this is a secondary result.
+
+
+## Surface Dice
+
+**Planned on 25 December 2026, after all Dice results were known, but before any surface distance had been computed.**
+This section was committed before the metric was first run on any scan.
+
+Dice measures overlap, so it says little about how far apart two edges are. Normalised surface Dice (NSD) is the share of
+the two surfaces, predicted and true, that lies within a set tolerance of the other one.
+
+- **Tolerance: 2.5 mm**, for liver and tumour. This is the largest step of the working grid (2.5 x 1.0 x 1.0 mm), so edge errors
+  finer than the network can represent are not punished. It was not chosen from results, and no other tolerance will be tried.
+- **Definition:** the surface is the set of voxel faces between inside and outside, weighted by area, so scans with thick
+  slices are handled correctly. Distances are in mm, between face centres, at the original scan resolution.
+- **Averaging** follows Dice: the mean over scans, leaving out scans without tumour for the tumour score. A scan with tumour
+  but no predicted tumour scores 0.
+- **Scored once on the test set**, from the saved predictions and with the published size filters: the headline 2.5D model,
+  the 2D model, the combined model and the resampling ceiling. All four are reported. Nothing is selected with it, and the headline stays.
