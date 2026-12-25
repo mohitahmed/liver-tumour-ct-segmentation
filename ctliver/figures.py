@@ -129,9 +129,35 @@ def cases(name):
     save(fig, "best_worst_cases")
 
 
+def seed_runs():
+    """One dot per training run; lines join the two models trained with the same seed."""
+    s = json.loads(Path("results/seeds_summary.json").read_text())["test"]
+    names = list(LABEL)
+    fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.8), layout="constrained")
+    n_small = s["lesions"]["<1 ml"]
+    for ax, key, title, limits in zip(axes, ("tumour_dice", "detected <1 ml"),
+                                      ("Mean tumour Dice", f"Lesions under 1 ml detected (of {n_small})"),
+                                      ((0.5, 0.75), (0, n_small))):
+        runs = [s["comparison"][key][n] for n in names]
+        for pair in zip(*runs):
+            ax.plot((0, 1), pair, color=MUTED, lw=1, alpha=0.6, zorder=1)
+        for x, n in enumerate(names):
+            ax.scatter([x] * len(runs[x]), runs[x], s=64, color=COLOUR[n], edgecolors="white", lw=1, zorder=3)
+        ax.set(title=title, xlim=(-0.4, 1.5), ylim=limits, xticks=(0, 1), xticklabels=[LABEL[n] for n in names])
+        y = -np.inf
+        for value, seed in sorted((v, k) for k, v in enumerate(runs[1])):  # spread labels that would touch
+            y = max(value, y + 0.055 * (limits[1] - limits[0]))
+            ax.annotate(f"seed {seed}", (1, y), xytext=(10, 0), textcoords="offset points", va="center",
+                        color=MUTED, fontsize=9)
+        ax.grid(False, axis="x")
+    save(fig, "seed_runs")
+
+
 if __name__ == "__main__":
     FIGURES.mkdir(exist_ok=True)
     chosen = json.loads(SELECTION.read_text())
     training_curves(list(chosen["models"]))
     for draw in (lesion_size, burden, cases):
         draw(chosen["preferred"])
+    if Path("results/seeds_summary.json").exists():
+        seed_runs()
