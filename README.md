@@ -26,7 +26,7 @@ even though the 2D model did as well on test. Brackets are 95% bootstrap interva
 | Liver Dice, mean ± SD | **0.965 ± 0.010** | 0.964 ± 0.009 | 0.992 |
 | Tumour Dice, mean ± SD | **0.616 ± 0.299** [0.46, 0.75] | 0.621 ± 0.285 [0.47, 0.76] | 0.924 |
 | Tumour Dice, median | **0.705** | 0.716 | 0.945 |
-| Lesions detected | **62 of 92 (67%)** [59, 81] | 68 of 92 (74%) [66, 89] | 90 of 92 |
+| Lesions detected | **62 of 92 (67% [59, 81])** | 68 of 92 (74% [66, 89]) | 90 of 92 |
 | False-positive lesions per scan | **1.3** [0.5, 2.4] | 2.1 [1.1, 3.2] | 0 |
 | Burden error, mean / median | **17.9 / 3.5 ml** | 15.0 / 1.8 ml | 0.6 / 0.3 ml |
 | Burden bias [95% limits of agreement] | **-8.6 ml** [-67.9, 50.6] | -10.4 ml [-68.9, 48.1] | -0.5 ml |
@@ -137,4 +137,8 @@ GPU arithmetic is not fully deterministic, so expect small differences. Per-scan
 
 Bilic et al., *The Liver Tumor Segmentation Benchmark (LiTS)*, [arXiv:1901.04056](https://arxiv.org/abs/1901.04056).
 Antonelli et al., *The Medical Segmentation Decathlon*, [arXiv:2106.05735](https://arxiv.org/abs/2106.05735).
-The scans are not redistributed here; check the dataset licence before reuse.
+The scans are not redistributed here and have their own licence; check it before reuse.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). This does not cover the LiTS scans.
