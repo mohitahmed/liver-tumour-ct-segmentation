@@ -60,12 +60,13 @@ def rotate(volume, degrees):
 
 def average_probabilities(models, image, angles=(0,)):
     """Mean class probabilities over (model, slices) pairs and rotated views, on the working grid."""
-    total = 0
+    total = torch.zeros(3, *image.shape)  # added to in place: one map can take 0.7 GB
     for angle in angles:
         view = rotate(torch.from_numpy(np.array(image))[None], angle)[0].round().byte().numpy() if angle else image
-        probs = sum(predict_probabilities(model, view, slices).float() for model, slices in models)
-        total = total + (rotate(probs, -angle) if angle else probs)
-    return total / (len(models) * len(angles))
+        for model, slices in models:
+            probs = predict_probabilities(model, view, slices)
+            total += rotate(probs, -angle) if angle else probs
+    return total.div_(len(models) * len(angles))
 
 
 def predict_ensembles(names, split):
@@ -78,13 +79,16 @@ def predict_ensembles(names, split):
         todo = [n for n in names if not pred_path(n, c).exists()]
         image, plain, turned = np.load(CACHE / f"{c}_image.npy"), {}, {}
         for m in {m for n in todo for m in CANDIDATES[n][0]}:
-            plain[m] = average_probabilities(models[m], image)
+            plain[m] = average_probabilities(models[m], image).half()  # as precise as the network output
             if any(CANDIDATES[n][1] and m in CANDIDATES[n][0] for n in todo):
                 extra = average_probabilities(models[m], image, ANGLES)
-                turned[m] = (plain[m] + len(ANGLES) * extra) / (1 + len(ANGLES))
+                turned[m] = extra.mul_(len(ANGLES)).add_(plain[m]).div_(1 + len(ANGLES)).half()
+                del extra
         for n in todo:
             members, tta = CANDIDATES[n]
-            probs = sum((turned if tta else plain)[m] for m in members) / len(members)
+            probs = torch.zeros(3, *image.shape)
+            for m in members:
+                probs += (turned if tta else plain)[m] / len(members)
             pred = keep_largest_component(argmax_resampled(probs, meta[c]["shape"]))
             pred_path(n, c).parent.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(pred_path(n, c), pred=pred)
