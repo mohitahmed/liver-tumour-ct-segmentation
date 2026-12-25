@@ -1,0 +1,95 @@
+{
+ "min_ml": 0.1,
+ "runs": {
+  "unet2d": {
+   "tumour_dice": 0.6214076220469532,
+   "detected": 68,
+   "detected <1 ml": 21,
+   "detected 1-10 ml": 27,
+   "detected >10 ml": 20,
+   "fp_per_scan": 2.0625,
+   "burden_error_median_ml": 1.821453948974609,
+   "burden_error_mean_ml": 14.991838526578867
+  },
+  "unet25d": {
+   "tumour_dice": 0.6147838485254153,
+   "detected": 71,
+   "detected <1 ml": 25,
+   "detected 1-10 ml": 27,
+   "detected >10 ml": 19,
+   "fp_per_scan": 1.8125,
+   "burden_error_median_ml": 3.244084704208753,
+   "burden_error_mean_ml": 17.804461292941866
+  },
+  "unet2d_s1": {
+   "tumour_dice": 0.6114593509642542,
+   "detected": 68,
+   "detected <1 ml": 21,
+   "detected 1-10 ml": 27,
+   "detected >10 ml": 20,
+   "fp_per_scan": 2.0,
+   "burden_error_median_ml": 2.76669260767482,
+   "burden_error_mean_ml": 27.600761374952825
+  },
+  "unet2d_s2": {
+   "tumour_dice": 0.6313892607382297,
+   "detected": 72,
+   "detected <1 ml": 24,
+   "detected 1-10 ml": 28,
+   "detected >10 ml": 20,
+   "fp_per_scan": 2.5625,
+   "burden_error_median_ml": 2.728860871366238,
+   "burden_error_mean_ml": 21.879903471717014
+  },
+  "unet25d_s1": {
+   "tumour_dice": 0.6205477738660905,
+   "detected": 68,
+   "detected <1 ml": 21,
+   "detected 1-10 ml": 28,
+   "detected >10 ml": 19,
+   "fp_per_scan": 2.0625,
+   "burden_error_median_ml": 2.905319768803171,
+   "burden_error_mean_ml": 14.217891899235138
+  },
+  "unet25d_s2": {
+   "tumour_dice": 0.6369566242555015,
+   "detected": 63,
+   "detected <1 ml": 16,
+   "detected 1-10 ml": 28,
+   "detected >10 ml": 19,
+   "fp_per_scan": 1.6875,
+   "burden_error_median_ml": 3.56087063918913,
+   "burden_error_mean_ml": 12.650630785721738
+  },
+  "unet2d_ensemble": {
+   "tumour_dice": 0.6479017871817813,
+   "detected": 67,
+   "detected <1 ml": 20,
+   "detected 1-10 ml": 27,
+   "detected >10 ml": 20,
+   "fp_per_scan": 1.6875,
+   "burden_error_median_ml": 2.416029262816647,
+   "burden_error_mean_ml": 17.030342141483267
+  },
+  "unet25d_ensemble": {
+   "tumour_dice": 0.64382876437121,
+   "detected": 64,
+   "detected <1 ml": 17,
+   "detected 1-10 ml": 28,
+   "detected >10 ml": 19,
+   "fp_per_scan": 1.0625,
+   "burden_error_median_ml": 2.8896452793000575,
+   "burden_error_mean_ml": 12.020252816975043
+  },
+  "unet25d_ensemble_tta": {
+   "tumour_dice": 0.6504810961248663,
+   "detected": 65,
+   "detected <1 ml": 18,
+   "detected 1-10 ml": 28,
+   "detected >10 ml": 19,
+   "fp_per_scan": 1.0625,
+   "burden_error_median_ml": 2.9311622197762013,
+   "burden_error_mean_ml": 12.179938920733921
+  }
+ }
+}

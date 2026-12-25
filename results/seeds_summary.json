@@ -1,0 +1,1001 @@
+{
+ "order": "values are listed by seed: 0, 1, 2; differences are 2.5D minus 2D",
+ "val": {
+  "lesions": {
+   "<1 ml": 83,
+   "1-10 ml": 37,
+   ">10 ml": 14
+  },
+  "min_ml": {
+   "unet2d": 0.1,
+   "unet2d_s1": 0.05,
+   "unet2d_s2": 0.05,
+   "unet25d": 0.2,
+   "unet25d_s1": 0.1,
+   "unet25d_s2": 0.05,
+   "unet2d_ensemble": 0.1,
+   "unet25d_ensemble": 0.05
+  },
+  "comparison": {
+   "tumour_dice": {
+    "unet2d": [
+     0.5459283796363268,
+     0.5667726708307853,
+     0.528749951271183
+    ],
+    "unet25d": [
+     0.5987908492496012,
+     0.5877172466818559,
+     0.5672795571200976
+    ],
+    "difference_by_seed": [
+     0.052862469613274454,
+     0.020944575851070568,
+     0.03852960584891463
+    ],
+    "mean_difference": 0.03744555043775322,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 0.03802271955960235,
+     "unet25d": 0.031511292129503654
+    },
+    "models_overlap": false
+   },
+   "detected": {
+    "unet2d": [
+     80,
+     80,
+     89
+    ],
+    "unet25d": [
+     77,
+     81,
+     83
+    ],
+    "difference_by_seed": [
+     -3,
+     1,
+     -6
+    ],
+    "mean_difference": -2.6666666666666665,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 9,
+     "unet25d": 6
+    },
+    "models_overlap": true
+   },
+   "detected <1 ml": {
+    "unet2d": [
+     34,
+     34,
+     39
+    ],
+    "unet25d": [
+     30,
+     35,
+     37
+    ],
+    "difference_by_seed": [
+     -4,
+     1,
+     -2
+    ],
+    "mean_difference": -1.6666666666666667,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 5,
+     "unet25d": 7
+    },
+    "models_overlap": true
+   },
+   "detected 1-10 ml": {
+    "unet2d": [
+     32,
+     32,
+     36
+    ],
+    "unet25d": [
+     33,
+     32,
+     32
+    ],
+    "difference_by_seed": [
+     1,
+     0,
+     -4
+    ],
+    "mean_difference": -1.0,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 4,
+     "unet25d": 1
+    },
+    "models_overlap": true
+   },
+   "detected >10 ml": {
+    "unet2d": [
+     14,
+     14,
+     14
+    ],
+    "unet25d": [
+     14,
+     14,
+     14
+    ],
+    "difference_by_seed": [
+     0,
+     0,
+     0
+    ],
+    "mean_difference": 0.0,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 0,
+     "unet25d": 0
+    },
+    "models_overlap": true
+   },
+   "fp_per_scan": {
+    "unet2d": [
+     1.8666666666666667,
+     2.3333333333333335,
+     3.466666666666667
+    ],
+    "unet25d": [
+     1.0,
+     2.066666666666667,
+     2.4
+    ],
+    "difference_by_seed": [
+     -0.8666666666666667,
+     -0.2666666666666666,
+     -1.0666666666666669
+    ],
+    "mean_difference": -0.7333333333333334,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 1.6,
+     "unet25d": 1.4
+    },
+    "models_overlap": true
+   },
+   "burden_error_median_ml": {
+    "unet2d": [
+     2.0583444528369625,
+     2.655485441207886,
+     4.8510352419159535
+    ],
+    "unet25d": [
+     2.0122880573272703,
+     2.0122880573272703,
+     3.109540878396757
+    ],
+    "difference_by_seed": [
+     -0.046056395509692205,
+     -0.6431973838806155,
+     -1.7414943635191964
+    ],
+    "mean_difference": -0.8102493809698347,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 2.792690789078991,
+     "unet25d": 1.0972528210694867
+    },
+    "models_overlap": true
+   },
+   "burden_error_mean_ml": {
+    "unet2d": [
+     17.653362388913912,
+     17.354308677847673,
+     25.871172029186997
+    ],
+    "unet25d": [
+     15.637976981916502,
+     16.2300008605397,
+     15.997299031234924
+    ],
+    "difference_by_seed": [
+     -2.01538540699741,
+     -1.1243078173079724,
+     -9.873872997952073
+    ],
+    "mean_difference": -4.337855407419152,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 8.516863351339325,
+     "unet25d": 0.5920238786231984
+    },
+    "models_overlap": false
+   }
+  },
+  "same_filter": {
+   "min_ml": 0.1,
+   "comparison": {
+    "tumour_dice": {
+     "unet2d": [
+      0.5459283796363268,
+      0.5663642382128716,
+      0.5285733712001895
+     ],
+     "unet25d": [
+      0.5956726027325562,
+      0.5877172466818559,
+      0.5662941494554931
+     ],
+     "difference_by_seed": [
+      0.04974422309622939,
+      0.021353008468984247,
+      0.03772077825530351
+     ],
+     "mean_difference": 0.036272669940172385,
+     "same_direction": true,
+     "range_across_seeds": {
+      "unet2d": 0.03779086701268208,
+      "unet25d": 0.02937845327706312
+     },
+     "models_overlap": true
+    },
+    "detected": {
+     "unet2d": [
+      80,
+      71,
+      79
+     ],
+     "unet25d": [
+      80,
+      81,
+      72
+     ],
+     "difference_by_seed": [
+      0,
+      10,
+      -7
+     ],
+     "mean_difference": 1.0,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 9,
+      "unet25d": 9
+     },
+     "models_overlap": true
+    },
+    "detected <1 ml": {
+     "unet2d": [
+      34,
+      25,
+      31
+     ],
+     "unet25d": [
+      33,
+      35,
+      26
+     ],
+     "difference_by_seed": [
+      -1,
+      10,
+      -5
+     ],
+     "mean_difference": 1.3333333333333333,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 9,
+      "unet25d": 9
+     },
+     "models_overlap": true
+    },
+    "detected 1-10 ml": {
+     "unet2d": [
+      32,
+      32,
+      34
+     ],
+     "unet25d": [
+      33,
+      32,
+      32
+     ],
+     "difference_by_seed": [
+      1,
+      0,
+      -2
+     ],
+     "mean_difference": -0.3333333333333333,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 2,
+      "unet25d": 1
+     },
+     "models_overlap": true
+    },
+    "detected >10 ml": {
+     "unet2d": [
+      14,
+      14,
+      14
+     ],
+     "unet25d": [
+      14,
+      14,
+      14
+     ],
+     "difference_by_seed": [
+      0,
+      0,
+      0
+     ],
+     "mean_difference": 0.0,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 0,
+      "unet25d": 0
+     },
+     "models_overlap": true
+    },
+    "fp_per_scan": {
+     "unet2d": [
+      1.8666666666666667,
+      1.8,
+      2.6
+     ],
+     "unet25d": [
+      1.9333333333333333,
+      2.066666666666667,
+      1.6666666666666667
+     ],
+     "difference_by_seed": [
+      0.06666666666666665,
+      0.26666666666666683,
+      -0.9333333333333333
+     ],
+     "mean_difference": -0.19999999999999996,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 0.8,
+      "unet25d": 0.40000000000000013
+     },
+     "models_overlap": true
+    },
+    "burden_error_median_ml": {
+     "unet2d": [
+      2.0583444528369625,
+      2.5807298297882086,
+      4.9646217024606845
+     ],
+     "unet25d": [
+      1.9793446794431975,
+      2.0122880573272703,
+      3.3246374125732867
+     ],
+     "difference_by_seed": [
+      -0.07899977339376507,
+      -0.5684417724609383,
+      -1.6399842898873978
+     ],
+     "mean_difference": -0.7624752785807004,
+     "same_direction": true,
+     "range_across_seeds": {
+      "unet2d": 2.906277249623722,
+      "unet25d": 1.3452927331300892
+     },
+     "models_overlap": true
+    },
+    "burden_error_mean_ml": {
+     "unet2d": [
+      17.653362388913912,
+      17.392937173546223,
+      25.886242733861277
+     ],
+     "unet25d": [
+      15.620346097454021,
+      16.2300008605397,
+      16.04862226801212
+     ],
+     "difference_by_seed": [
+      -2.033016291459891,
+      -1.1629363130065222,
+      -9.837620465849156
+     ],
+     "mean_difference": -4.344524356771856,
+     "same_direction": true,
+     "range_across_seeds": {
+      "unet2d": 8.493305560315054,
+      "unet25d": 0.609654763085679
+     },
+     "models_overlap": false
+    }
+   },
+   "ensembles": {
+    "unet2d_ensemble": {
+     "tumour_dice": 0.5697095875075738,
+     "detected": 77,
+     "detected <1 ml": 30,
+     "detected 1-10 ml": 33,
+     "detected >10 ml": 14,
+     "fp_per_scan": 1.0666666666666667,
+     "burden_error_median_ml": 2.0122880573272703,
+     "burden_error_mean_ml": 17.55215466878935
+    },
+    "unet25d_ensemble": {
+     "tumour_dice": 0.6121913991918565,
+     "detected": 79,
+     "detected <1 ml": 32,
+     "detected 1-10 ml": 33,
+     "detected >10 ml": 14,
+     "fp_per_scan": 0.8666666666666667,
+     "burden_error_median_ml": 2.1270081406833583,
+     "burden_error_mean_ml": 15.436897559004883
+    }
+   }
+  },
+  "ensembles": {
+   "unet2d_ensemble": {
+    "tumour_dice": 0.5697095875075738,
+    "detected": 77,
+    "detected <1 ml": 30,
+    "detected 1-10 ml": 33,
+    "detected >10 ml": 14,
+    "fp_per_scan": 1.0666666666666667,
+    "burden_error_median_ml": 2.0122880573272703,
+    "burden_error_mean_ml": 17.55215466878935
+   },
+   "unet25d_ensemble": {
+    "tumour_dice": 0.6112252141353945,
+    "detected": 84,
+    "detected <1 ml": 37,
+    "detected 1-10 ml": 33,
+    "detected >10 ml": 14,
+    "fp_per_scan": 1.4666666666666666,
+    "burden_error_median_ml": 2.1270081406833583,
+    "burden_error_mean_ml": 15.436607160528125
+   }
+  }
+ },
+ "test": {
+  "lesions": {
+   "<1 ml": 42,
+   "1-10 ml": 30,
+   ">10 ml": 20
+  },
+  "min_ml": {
+   "unet2d": 0.1,
+   "unet2d_s1": 0.05,
+   "unet2d_s2": 0.05,
+   "unet25d": 0.2,
+   "unet25d_s1": 0.1,
+   "unet25d_s2": 0.05,
+   "unet2d_ensemble": 0.1,
+   "unet25d_ensemble": 0.05
+  },
+  "comparison": {
+   "tumour_dice": {
+    "unet2d": [
+     0.6214076220469532,
+     0.6101619448350926,
+     0.6233435191195932
+    ],
+    "unet25d": [
+     0.6157314856981336,
+     0.6205477738660905,
+     0.6379913517799227
+    ],
+    "difference_by_seed": [
+     -0.005676136348819583,
+     0.01038582903099794,
+     0.01464783266032954
+    ],
+    "mean_difference": 0.006452508447502632,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 0.013181574284500619,
+     "unet25d": 0.022259866081789093
+    },
+    "models_overlap": true
+   },
+   "detected": {
+    "unet2d": [
+     68,
+     71,
+     75
+    ],
+    "unet25d": [
+     62,
+     68,
+     67
+    ],
+    "difference_by_seed": [
+     -6,
+     -3,
+     -8
+    ],
+    "mean_difference": -5.666666666666667,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 7,
+     "unet25d": 6
+    },
+    "models_overlap": true
+   },
+   "detected <1 ml": {
+    "unet2d": [
+     21,
+     24,
+     27
+    ],
+    "unet25d": [
+     16,
+     21,
+     20
+    ],
+    "difference_by_seed": [
+     -5,
+     -3,
+     -7
+    ],
+    "mean_difference": -5.0,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 6,
+     "unet25d": 5
+    },
+    "models_overlap": true
+   },
+   "detected 1-10 ml": {
+    "unet2d": [
+     27,
+     27,
+     28
+    ],
+    "unet25d": [
+     27,
+     28,
+     28
+    ],
+    "difference_by_seed": [
+     0,
+     1,
+     0
+    ],
+    "mean_difference": 0.3333333333333333,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 1,
+     "unet25d": 1
+    },
+    "models_overlap": true
+   },
+   "detected >10 ml": {
+    "unet2d": [
+     20,
+     20,
+     20
+    ],
+    "unet25d": [
+     19,
+     19,
+     19
+    ],
+    "difference_by_seed": [
+     -1,
+     -1,
+     -1
+    ],
+    "mean_difference": -1.0,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 0,
+     "unet25d": 0
+    },
+    "models_overlap": false
+   },
+   "fp_per_scan": {
+    "unet2d": [
+     2.0625,
+     3.25,
+     3.625
+    ],
+    "unet25d": [
+     1.3125,
+     2.0625,
+     2.625
+    ],
+    "difference_by_seed": [
+     -0.75,
+     -1.1875,
+     -1.0
+    ],
+    "mean_difference": -0.9791666666666666,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 1.5625,
+     "unet25d": 1.3125
+    },
+    "models_overlap": true
+   },
+   "burden_error_median_ml": {
+    "unet2d": [
+     1.821453948974609,
+     2.795845488037725,
+     2.8853479055923126
+    ],
+    "unet25d": [
+     3.4530847042087527,
+     2.905319768803171,
+     3.5176724871745995
+    ],
+    "difference_by_seed": [
+     1.6316307552341436,
+     0.10947428076544607,
+     0.6323245815822869
+    ],
+    "mean_difference": 0.7911432058606255,
+    "same_direction": true,
+    "range_across_seeds": {
+     "unet2d": 1.0638939566177035,
+     "unet25d": 0.6123527183714286
+    },
+    "models_overlap": false
+   },
+   "burden_error_mean_ml": {
+    "unet2d": [
+     14.991838526578867,
+     27.574595997831253,
+     21.87229128442247
+    ],
+    "unet25d": [
+     17.898812044754784,
+     14.217891899235138,
+     12.648219783248647
+    ],
+    "difference_by_seed": [
+     2.906973518175917,
+     -13.356704098596115,
+     -9.224071501173823
+    ],
+    "mean_difference": -6.557934027198006,
+    "same_direction": false,
+    "range_across_seeds": {
+     "unet2d": 12.582757471252386,
+     "unet25d": 5.250592261506137
+    },
+    "models_overlap": true
+   }
+  },
+  "same_filter": {
+   "min_ml": 0.1,
+   "comparison": {
+    "tumour_dice": {
+     "unet2d": [
+      0.6214076220469532,
+      0.6114593509642542,
+      0.6313892607382297
+     ],
+     "unet25d": [
+      0.6147838485254153,
+      0.6205477738660905,
+      0.6369566242555015
+     ],
+     "difference_by_seed": [
+      -0.006623773521537868,
+      0.009088422901836313,
+      0.005567363517271828
+     ],
+     "mean_difference": 0.0026773376325234244,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 0.019929909773975463,
+      "unet25d": 0.022172775730086136
+     },
+     "models_overlap": true
+    },
+    "detected": {
+     "unet2d": [
+      68,
+      68,
+      72
+     ],
+     "unet25d": [
+      71,
+      68,
+      63
+     ],
+     "difference_by_seed": [
+      3,
+      0,
+      -9
+     ],
+     "mean_difference": -2.0,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 4,
+      "unet25d": 8
+     },
+     "models_overlap": true
+    },
+    "detected <1 ml": {
+     "unet2d": [
+      21,
+      21,
+      24
+     ],
+     "unet25d": [
+      25,
+      21,
+      16
+     ],
+     "difference_by_seed": [
+      4,
+      0,
+      -8
+     ],
+     "mean_difference": -1.3333333333333333,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 3,
+      "unet25d": 9
+     },
+     "models_overlap": true
+    },
+    "detected 1-10 ml": {
+     "unet2d": [
+      27,
+      27,
+      28
+     ],
+     "unet25d": [
+      27,
+      28,
+      28
+     ],
+     "difference_by_seed": [
+      0,
+      1,
+      0
+     ],
+     "mean_difference": 0.3333333333333333,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 1,
+      "unet25d": 1
+     },
+     "models_overlap": true
+    },
+    "detected >10 ml": {
+     "unet2d": [
+      20,
+      20,
+      20
+     ],
+     "unet25d": [
+      19,
+      19,
+      19
+     ],
+     "difference_by_seed": [
+      -1,
+      -1,
+      -1
+     ],
+     "mean_difference": -1.0,
+     "same_direction": true,
+     "range_across_seeds": {
+      "unet2d": 0,
+      "unet25d": 0
+     },
+     "models_overlap": false
+    },
+    "fp_per_scan": {
+     "unet2d": [
+      2.0625,
+      2.0,
+      2.5625
+     ],
+     "unet25d": [
+      1.8125,
+      2.0625,
+      1.6875
+     ],
+     "difference_by_seed": [
+      -0.25,
+      0.0625,
+      -0.875
+     ],
+     "mean_difference": -0.3541666666666667,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 0.5625,
+      "unet25d": 0.375
+     },
+     "models_overlap": true
+    },
+    "burden_error_median_ml": {
+     "unet2d": [
+      1.821453948974609,
+      2.76669260767482,
+      2.728860871366238
+     ],
+     "unet25d": [
+      3.244084704208753,
+      2.905319768803171,
+      3.56087063918913
+     ],
+     "difference_by_seed": [
+      1.422630755234144,
+      0.13862716112835072,
+      0.8320097678228922
+     ],
+     "mean_difference": 0.7977558947284623,
+     "same_direction": true,
+     "range_across_seeds": {
+      "unet2d": 0.9452386587002111,
+      "unet25d": 0.6555508703859592
+     },
+     "models_overlap": false
+    },
+    "burden_error_mean_ml": {
+     "unet2d": [
+      14.991838526578867,
+      27.600761374952825,
+      21.879903471717014
+     ],
+     "unet25d": [
+      17.804461292941866,
+      14.217891899235138,
+      12.650630785721738
+     ],
+     "difference_by_seed": [
+      2.812622766362999,
+      -13.382869475717687,
+      -9.229272685995277
+     ],
+     "mean_difference": -6.599839798449988,
+     "same_direction": false,
+     "range_across_seeds": {
+      "unet2d": 12.608922848373957,
+      "unet25d": 5.153830507220128
+     },
+     "models_overlap": true
+    }
+   },
+   "ensembles": {
+    "unet2d_ensemble": {
+     "tumour_dice": 0.6479017871817813,
+     "detected": 67,
+     "detected <1 ml": 20,
+     "detected 1-10 ml": 27,
+     "detected >10 ml": 20,
+     "fp_per_scan": 1.6875,
+     "burden_error_median_ml": 2.416029262816647,
+     "burden_error_mean_ml": 17.030342141483267
+    },
+    "unet25d_ensemble": {
+     "tumour_dice": 0.64382876437121,
+     "detected": 64,
+     "detected <1 ml": 17,
+     "detected 1-10 ml": 28,
+     "detected >10 ml": 19,
+     "fp_per_scan": 1.0625,
+     "burden_error_median_ml": 2.8896452793000575,
+     "burden_error_mean_ml": 12.020252816975043
+    }
+   }
+  },
+  "ensembles": {
+   "unet2d_ensemble": {
+    "tumour_dice": 0.6479017871817813,
+    "detected": 67,
+    "detected <1 ml": 20,
+    "detected 1-10 ml": 27,
+    "detected >10 ml": 20,
+    "fp_per_scan": 1.6875,
+    "burden_error_median_ml": 2.416029262816647,
+    "burden_error_mean_ml": 17.030342141483267
+   },
+   "unet25d_ensemble": {
+    "tumour_dice": 0.6441332519626737,
+    "detected": 69,
+    "detected <1 ml": 22,
+    "detected 1-10 ml": 28,
+    "detected >10 ml": 19,
+    "fp_per_scan": 1.375,
+    "burden_error_median_ml": 2.8294894641515245,
+    "burden_error_mean_ml": 12.023320054198713
+   }
+  }
+ },
+ "improved": {
+  "name": "unet25d_ensemble_tta",
+  "headline": "unet25d",
+  "val": {
+   "headline": {
+    "tumour_dice": 0.5987908492496012,
+    "detected": 77,
+    "detected <1 ml": 30,
+    "detected 1-10 ml": 33,
+    "detected >10 ml": 14,
+    "fp_per_scan": 1.0,
+    "burden_error_median_ml": 2.0122880573272703,
+    "burden_error_mean_ml": 15.637976981916502
+   },
+   "improved": {
+    "tumour_dice": 0.6146634620351004,
+    "detected": 82,
+    "detected <1 ml": 36,
+    "detected 1-10 ml": 32,
+    "detected >10 ml": 14,
+    "fp_per_scan": 1.2666666666666666,
+    "burden_error_median_ml": 2.628546992037684,
+    "burden_error_mean_ml": 15.417664229398987
+   },
+   "difference": {
+    "tumour_dice": {
+     "difference": 0.01587261278549912,
+     "ci": [
+      5.031673499134699e-07,
+      0.032577833431450966
+     ]
+    },
+    "sensitivity": {
+     "difference": 0.03731343283582089,
+     "ci": [
+      -0.005747126436781602,
+      0.08335280373831769
+     ]
+    },
+    "fp_per_scan": {
+     "difference": 0.2666666666666666,
+     "ci": [
+      -0.4683333333333333,
+      1.0
+     ]
+    }
+   }
+  },
+  "test": {
+   "headline": {
+    "tumour_dice": 0.6157314856981336,
+    "detected": 62,
+    "detected <1 ml": 16,
+    "detected 1-10 ml": 27,
+    "detected >10 ml": 19,
+    "fp_per_scan": 1.3125,
+    "burden_error_median_ml": 3.4530847042087527,
+    "burden_error_mean_ml": 17.898812044754784
+   },
+   "improved": {
+    "tumour_dice": 0.6505444367847808,
+    "detected": 68,
+    "detected <1 ml": 21,
+    "detected 1-10 ml": 28,
+    "detected >10 ml": 19,
+    "fp_per_scan": 1.1875,
+    "burden_error_median_ml": 2.897662219776201,
+    "burden_error_mean_ml": 12.17743151801995
+   },
+   "difference": {
+    "tumour_dice": {
+     "difference": 0.03481295108664717,
+     "ci": [
+      0.014299232503033272,
+      0.05419206487989595
+     ]
+    },
+    "sensitivity": {
+     "difference": 0.06521739130434778,
+     "ci": [
+      0.02082270408163258,
+      0.09774640405361222
+     ]
+    },
+    "fp_per_scan": {
+     "difference": -0.125,
+     "ci": [
+      -0.75,
+      0.375
+     ]
+    }
+   }
+  }
+ }
+}
