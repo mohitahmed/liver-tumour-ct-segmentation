@@ -87,3 +87,10 @@ scored again with 0.1 ml. This is not the main result.
 before taking the most likely class. This needs no new training and has no setting to tune except the size filter,
 chosen on validation as above. It asks whether averaging away seed noise helps. It is reported whatever it shows,
 separately from the single runs, and does not replace the headline.
+
+**Improvement attempt** (added on 25 December 2026, before any extra run had started training). Six ways of combining the
+trained models are compared on validation: the three 2D runs, the three 2.5D runs, or all six, each with and without
+averaging over in-plane rotations of -10, 0 and +10 degrees (inside the range used in training). The one with the highest validation
+tumour Dice is scored on the test set, once, and reported next to the headline whether or not it is better. The two
+seed ensembles above are scored on test regardless. The test set had been seen before this was planned, and validation has only
+15 scans, so this is a secondary result.
